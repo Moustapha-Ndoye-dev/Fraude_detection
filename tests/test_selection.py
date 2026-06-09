@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 import pandas as pd
-import pytest
 
 from ml_project.models.selection import (
-    rank_clustering_models,
     rank_fraud_models,
     select_best_clustering_model,
     select_best_deployable_fraud_model,
