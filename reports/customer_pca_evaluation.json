@@ -1,0 +1,13 @@
+{
+  "without_pca": {
+    "silhouette": 0.17643362076822208,
+    "davies_bouldin": 2.089839599425044
+  },
+  "with_pca": {
+    "silhouette": 0.18849073655212734,
+    "davies_bouldin": 2.013352009837368
+  },
+  "pca_components": 24,
+  "pca_variance_explained": 0.9557374756972334,
+  "recommendation": "with_pca"
+}

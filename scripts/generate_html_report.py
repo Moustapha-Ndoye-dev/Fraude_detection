@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import base64
 import json
 import sys
 from datetime import datetime
 from html import escape
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -59,11 +61,16 @@ def fmt_pct(value: float, digits: int = 2) -> str:
 
 
 def save_figure(fig: plt.Figure, name: str) -> str:
+    """Save figure to disk AND return a base64 data URI for the self-contained HTML."""
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     path = FIGURES_DIR / name
+    buf = BytesIO()
+    fig.savefig(buf, dpi=150, bbox_inches="tight", facecolor="white", format="png")
+    buf.seek(0)
+    data = base64.b64encode(buf.read()).decode("ascii")
     fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    return f"figures/{name}"
+    return f"data:image/png;base64,{data}"
 
 
 def generate_figures(

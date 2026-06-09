@@ -25,6 +25,7 @@ Projet de Machine Learning pour deux cas d'usage:
 
 ## Livrables
 
+- Checklist de conformite au cahier des charges: `CHECKLIST_CONFORMITE.md`
 - Rapport final narratif: `RAPPORT_FINAL.md` (texte + graphiques)
 - Rapport HTML: `reports/rapport_final.html` (generer via `python scripts/generate_html_report.py`)
 - Dashboard Streamlit: `dashboard/app.py`

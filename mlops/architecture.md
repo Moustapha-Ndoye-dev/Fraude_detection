@@ -30,7 +30,7 @@ Industrialiser deux cas d'usage:
 - API: FastAPI + Uvicorn.
 - Dashboard: Streamlit.
 - Conteneurisation: Docker.
-- CI/CD: tests, lint, build image, deploiement.
+- CI/CD: workflow GitHub Actions `.github/workflows/ci.yml` (tests pytest, lint ruff), build image Docker, deploiement.
 
 ## Monitoring
 

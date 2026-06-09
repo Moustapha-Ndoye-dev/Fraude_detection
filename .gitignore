@@ -40,6 +40,7 @@ reports/figures/*
 !reports/fraud_false_negatives_sample.csv
 !reports/fraud_shap_note.json
 !reports/fraud_shap_importance.csv
+!reports/customer_pca_evaluation.json
 !reports/figures/.gitkeep
 .ipynb_checkpoints/
 

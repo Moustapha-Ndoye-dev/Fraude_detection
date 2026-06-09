@@ -10,7 +10,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from ml_project.config import PATHS
 from ml_project.data.loaders import read_customer_data
-from ml_project.models.clustering import fit_customer_clustering, score_candidate_k
+from ml_project.models.clustering import evaluate_pca_option, fit_customer_clustering, score_candidate_k
 from ml_project.models.selection import resolve_clustering_model
 from ml_project.training.artifacts import persist_clustering_model
 
@@ -38,6 +38,12 @@ def main() -> None:
         scores.to_csv(scores_path, index=False)
         print(scores)
         print(f"Scores k sauvegardes: {scores_path}")
+
+        pca_eval = evaluate_pca_option(df, n_clusters=args.clusters)
+        pca_path = PATHS.report_dir / "customer_pca_evaluation.json"
+        pca_path.write_text(json.dumps(pca_eval, indent=2), encoding="utf-8")
+        print(f"Evaluation PCA sauvegardee: {pca_path}")
+        print(f"Recommandation PCA: {pca_eval['recommendation']}")
 
     comparison_path = PATHS.report_dir / "clustering_model_comparison.csv"
     model_name = resolve_clustering_model(args.model, comparison_path)
